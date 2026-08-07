@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Saqib 🎉</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:linear-gradient(-45deg,#ff4e50,#fc913a,#f9d423,#00c9ff);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(12px);
+padding:50px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 0 30px rgba(0,0,0,.3);
+animation:pop 1s ease;
+}
+
+@keyframes pop{
+0%{transform:scale(.3);opacity:0;}
+100%{transform:scale(1);opacity:1;}
+}
+
+h1{
+font-size:65px;
+color:white;
+text-shadow:0 0 20px gold;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #fff;}
+to{text-shadow:0 0 35px yellow;}
+}
+
+h2{
+margin-top:15px;
+font-size:40px;
+color:#fff;
+}
+
+p{
+margin-top:20px;
+font-size:22px;
+color:white;
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:40px;
+background:#ff0080;
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ffcc00;
+color:black;
+}
+
+.balloon{
+position:absolute;
+bottom:-150px;
+width:70px;
+height:90px;
+border-radius:50%;
+animation:float linear infinite;
+}
+
+.balloon:before{
+content:"";
+position:absolute;
+width:2px;
+height:100px;
+background:white;
+left:50%;
+top:90px;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+}
+100%{
+transform:translateY(-130vh);
+}
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="card">
+<h1>🎂 HAPPY BIRTHDAY 🎂</h1>
+<h2>SAQIB ❤️</h2>
+<p>May Allah bless you with happiness, success,<br>good health and a beautiful life.</p>
+
+<button onclick="celebrate()">🎉 Celebrate 🎉</button>
+</div>
+
+<script>
+for(let i=0;i<25;i++){
+let b=document.createElement("div");
+b.className="balloon";
+b.style.left=Math.random()*100+"vw";
+b.style.background="hsl("+Math.random()*360+",90%,60%)";
+b.style.animationDuration=(6+Math.random()*5)+"s";
+b.style.animationDelay=Math.random()*5+"s";
+document.body.appendChild(b);
+}
+
+function celebrate(){
+alert("🎉 Happy Birthday Saqib! 🎂🎈");
+}
+
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let pieces=[];
+
+for(let i=0;i<250;i++){
+pieces.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*6+2,
+d:Math.random()*250,
+color:"hsl("+Math.random()*360+",100%,50%)"
+});
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+pieces.forEach(p=>{
+ctx.beginPath();
+ctx.fillStyle=p.color;
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+});
+
+update();
+requestAnimationFrame(draw);
+}
+
+function update(){
+pieces.forEach(p=>{
+p.y+=2;
+if(p.y>canvas.height){
+p.y=-10;
+p.x=Math.random()*canvas.width;
+}
+});
+}
+
+draw();
+</script>
+
+</body>
+</html>
